@@ -1,0 +1,114 @@
+:root {
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Signature Luxury Accent */
+  --gold: #B99A62;
+  --gold-bright: #D6B982;
+  --gold-dim: rgba(185, 154, 98, 0.14);
+  --line-gold: rgba(185, 154, 98, 0.45);
+
+  /* Layout & Timing */
+  --container-max: 1220px;
+  --header-height: 76px;
+  --ease-tech: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ===========================
+   DARK BLUEPRINT STUDIO THEME
+   =========================== */
+:root[data-theme="dark"],
+.app[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-obsidian: #0b1117;
+  --bg: #101820;
+  --bg-elevated: #121d27;
+  --surface: #16242f;
+  --surface-2: #1c2e3c;
+  --steel: #243747;
+  --header-bg: rgba(11, 17, 23, 0.9);
+  --panel-glass: rgba(11, 17, 23, 0.82);
+  --panel-card: rgba(22, 36, 47, 0.74);
+  --panel-subtle: rgba(22, 36, 47, 0.36);
+
+  --blue: #367BFF;
+  --blue-hover: #2568eb;
+  --cyan: #39D5D0;
+  --cyan-dim: rgba(57, 213, 208, 0.12);
+  --amber: #E4A847;
+  --amber-dim: rgba(228, 168, 71, 0.12);
+
+  --text-primary: #EDF3F8;
+  --text-secondary: #B9C6D1;
+  --text-muted: #8FA3B3;
+
+  --line: rgba(197, 208, 217, 0.17);
+  --line-subtle: rgba(197, 208, 217, 0.09);
+  --line-cyan: rgba(57, 213, 208, 0.42);
+  --line-blue: rgba(54, 123, 255, 0.42);
+  --grid-blue: rgba(54, 123, 255, 0.055);
+  --grid-cyan: rgba(57, 213, 208, 0.075);
+
+  --hero-vignette: radial-gradient(ellipse at 74% 44%, rgba(185, 154, 98, 0.12), transparent 46%),
+    radial-gradient(ellipse at 65% 55%, rgba(54, 123, 255, 0.12), transparent 52%),
+    linear-gradient(90deg, var(--bg) 0%, rgba(16, 24, 32, 0.94) 44%, rgba(16, 24, 32, 0.35) 100%);
+  --svg-node-fill: #101820;
+  --svg-label: #C5D0D9;
+  --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+
+/* ===========================
+   LUXURY-LIGHT VELLUM THEME
+   =========================== */
+:root[data-theme="light"],
+.app[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-obsidian: #EBE6DB;
+  --bg: #F6F4EF;
+  --bg-elevated: #EFECE4;
+  --surface: #FFFFFF;
+  --surface-2: #F2EEE5;
+  --steel: #E5DFD3;
+  --header-bg: rgba(246, 244, 239, 0.92);
+  --panel-glass: rgba(255, 255, 255, 0.92);
+  --panel-card: rgba(255, 255, 255, 0.88);
+  --panel-subtle: rgba(255, 255, 255, 0.72);
+
+  --blue: #1D4ED8;
+  --blue-hover: #1E40AF;
+  --cyan: #0F766E;
+  --cyan-dim: rgba(15, 118, 110, 0.1);
+  --amber: #9E7B3B;
+  --amber-dim: rgba(185, 154, 98, 0.16);
+  --gold: #A38246;
+  --gold-bright: #B99A62;
+  --gold-dim: rgba(185, 154, 98, 0.16);
+  --line-gold: rgba(163, 130, 70, 0.52);
+
+  --text-primary: #121A23;
+  --text-secondary: #394857;
+  --text-muted: #586878;
+
+  --line: rgba(18, 26, 35, 0.13);
+  --line-subtle: rgba(18, 26, 35, 0.08);
+  --line-cyan: rgba(15, 118, 110, 0.36);
+  --line-blue: rgba(29, 78, 216, 0.34);
+  --grid-blue: rgba(29, 78, 216, 0.045);
+  --grid-cyan: rgba(185, 154, 98, 0.11);
+
+  --hero-vignette: radial-gradient(ellipse at 74% 44%, rgba(185, 154, 98, 0.18), transparent 48%),
+    radial-gradient(ellipse at 65% 55%, rgba(29, 78, 216, 0.08), transparent 52%),
+    linear-gradient(90deg, var(--bg) 0%, rgba(246, 244, 239, 0.94) 44%, rgba(246, 244, 239, 0.35) 100%);
+  --svg-node-fill: #FFFFFF;
+  --svg-label: #2E3D4B;
+  --shadow-card: 0 20px 50px rgba(18, 26, 35, 0.08);
+}
