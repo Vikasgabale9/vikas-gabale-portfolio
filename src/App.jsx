@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { MotionConfig } from "motion/react";
 import { About } from "./components/About";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
@@ -14,14 +15,18 @@ export default function App() {
   const [theme, setTheme] = useState(() => {
     try {
       const saved = window.localStorage.getItem("vg-theme");
-      return saved === "light" || saved === "dark" ? saved : "dark";
+      return saved === "dark" || saved === "light" ? saved : "light";
     } catch {
-      return "dark";
+      return "light";
     }
   });
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute("content", theme === "light" ? "#EFF3F8" : "#0E161F");
+    }
     try {
       window.localStorage.setItem("vg-theme", theme);
     } catch {
@@ -30,21 +35,23 @@ export default function App() {
   }, [theme]);
 
   const toggleTheme = () =>
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
 
   return (
-    <div className="app" data-theme={theme}>
-      <Header theme={theme} onToggleTheme={toggleTheme} />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <ProblemSolving />
-        <Projects />
-        <Freelance />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="app" data-theme={theme}>
+        <Header theme={theme} onToggleTheme={toggleTheme} />
+        <main>
+          <Hero />
+          <About />
+          <Skills />
+          <ProblemSolving />
+          <Projects />
+          <Freelance />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }

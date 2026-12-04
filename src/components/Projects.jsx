@@ -1,6 +1,13 @@
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, ExternalLink, Github, X } from "lucide-react";
 import { projects } from "../data";
+import {
+  accordionVariants,
+  cardRevealVariants,
+  sectionViewport,
+  staggerContainerVariants,
+} from "../motion/variants";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
 import { SectionTitle } from "./SectionTitle";
 
@@ -23,29 +30,41 @@ export function Projects() {
             }
           />
           <p className="section-lede">
-            A closer look at the problems, architecture and engineering choices
-            behind selected projects.
+            Implemented systems inspected against source code and repository
+            configurations—covering problem framing, architecture, and current
+            status.
           </p>
         </div>
 
-        <div className="project-list">
+        <motion.div
+          className="project-list"
+          variants={staggerContainerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={sectionViewport}
+        >
           {projects.map((p) => {
             const isOpen = expanded === p.id;
             return (
-              <article
+              <motion.article
                 className={`project-item ${p.featured ? "project-featured" : ""}`}
                 key={p.id}
+                variants={cardRevealVariants}
               >
                 <div className="project-main">
                   <div className="project-number">
                     {p.number}
                     <span> / CASE</span>
                   </div>
+
                   <div className="project-summary">
                     <div className="project-label">
-                      {p.type}
+                      <span>{p.type}</span>
                       {p.featured && (
                         <span className="featured-pill">FEATURED STUDY</span>
+                      )}
+                      {p.status && (
+                        <span className="project-status-pill">{p.status}</span>
                       )}
                     </div>
                     <h3>{p.name}</h3>
@@ -58,6 +77,7 @@ export function Projects() {
                       ))}
                     </div>
                   </div>
+
                   <button
                     type="button"
                     className="project-expand"
@@ -69,52 +89,73 @@ export function Projects() {
                   </button>
                 </div>
 
-                {isOpen && (
-                  <div className="project-detail cad-frame">
-                    <div className="project-problem">
-                      <span className="detail-label">PROBLEM &amp; APPROACH</span>
-                      <p>{p.description}</p>
-                    </div>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      key={`${p.id}-detail`}
+                      variants={accordionVariants}
+                      initial="collapsed"
+                      animate="open"
+                      exit="collapsed"
+                    >
+                      <div className="project-detail cad-frame">
+                        <div className="project-problem">
+                          <span className="detail-label">
+                            PROBLEM BEING ADDRESSED
+                          </span>
+                          <p>{p.problem}</p>
+                          <span
+                            className="detail-label"
+                            style={{ marginTop: "18px" }}
+                          >
+                            IMPLEMENTATION OVERVIEW
+                          </span>
+                          <p>{p.description}</p>
+                        </div>
 
-                    <div className="project-engineering">
-                      <span className="detail-label">ENGINEERING NOTES</span>
-                      <ul>
-                        {p.highlights.map((highlight) => (
-                          <li key={highlight}>{highlight}</li>
-                        ))}
-                      </ul>
-                    </div>
+                        <div className="project-engineering">
+                          <span className="detail-label">
+                            ARCHITECTURE &amp; VERIFIED HIGHLIGHTS
+                          </span>
+                          <ul>
+                            {p.highlights.map((highlight) => (
+                              <li key={highlight}>{highlight}</li>
+                            ))}
+                          </ul>
+                        </div>
 
-                    <div className="project-architecture">
-                      <span className="detail-label">
-                        HIGH-LEVEL SYSTEM VIEW (SELECT NODE TO INSPECT)
-                      </span>
-                      <ArchitectureDiagram items={p.architecture} />
-                    </div>
+                        <div className="project-architecture">
+                          <span className="detail-label">
+                            HIGH-LEVEL SYSTEM VIEW (SELECT NODE TO INSPECT)
+                          </span>
+                          <ArchitectureDiagram items={p.architecture} />
+                        </div>
 
-                    <div className="project-links">
-                      <a href={p.github} target="_blank" rel="noreferrer">
-                        <Github size={16} /> SOURCE REPOSITORY{" "}
-                        <ArrowUpRight size={14} />
-                      </a>
-                      {p.live && (
-                        <a href={p.live} target="_blank" rel="noreferrer">
-                          <ExternalLink size={16} /> LIVE PROJECT{" "}
-                          <ArrowUpRight size={14} />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </article>
+                        <div className="project-links">
+                          <a href={p.github} target="_blank" rel="noreferrer">
+                            <Github size={16} /> SOURCE REPOSITORY{" "}
+                            <ArrowUpRight size={14} />
+                          </a>
+                          {p.live && (
+                            <a href={p.live} target="_blank" rel="noreferrer">
+                              <ExternalLink size={16} /> LIVE APPLICATION{" "}
+                              <ArrowUpRight size={14} />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.article>
             );
           })}
-        </div>
+        </motion.div>
 
         <p className="project-footnote">
-          Case studies describe implemented project work. Repository links are
-          provided for source inspection; live links are shown only where
-          supplied.
+          Case studies reflect source-verified functionality. Live links are
+          included only for active deployments; ShadowBase is presented with its
+          current backend and frontend implementation status.
         </p>
       </div>
     </section>

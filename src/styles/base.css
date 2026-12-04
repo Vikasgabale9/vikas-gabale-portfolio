@@ -54,12 +54,12 @@ button {
 
 .section {
   position: relative;
-  padding: 104px 0;
+  padding: 100px 0;
   border-bottom: 1px solid var(--line);
 }
 
 .section-title {
-  max-width: 760px;
+  max-width: 780px;
 }
 
 .section-index {
@@ -70,7 +70,7 @@ button {
   font: 500 0.72rem/1.3 var(--font-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .section-index::before {
@@ -81,8 +81,8 @@ button {
 }
 
 .section-title h2 {
-  font: 600 clamp(2.25rem, 4.7vw, 4.2rem)/1.05 var(--font-display);
-  letter-spacing: -0.055em;
+  font: 600 clamp(2.15rem, 4.5vw, 4rem)/1.06 var(--font-display);
+  letter-spacing: -0.05em;
   margin: 0;
   color: var(--text-primary);
 }
@@ -92,14 +92,14 @@ button {
 .contact-inner h2 em,
 .inquiry-intro h3 em {
   font-style: normal;
-  color: var(--gold);
+  color: var(--blue);
 }
 
 .section-lede {
   color: var(--text-secondary);
   line-height: 1.85;
-  font-size: 0.94rem;
-  max-width: 460px;
+  font-size: 0.95rem;
+  max-width: 470px;
 }
 
 .detail-label {
@@ -113,6 +113,8 @@ button {
 /* CAD Corner Registration Frame with Champagne Gold Markers */
 .cad-frame {
   position: relative;
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-card);
 }
 
 .cad-frame::before,
@@ -168,13 +170,13 @@ button {
   background: var(--blue);
   border-color: var(--blue);
   color: #ffffff;
-  box-shadow: 0 8px 24px rgba(54, 123, 255, 0.22);
+  box-shadow: 0 8px 22px rgba(35, 86, 212, 0.22);
 }
 
 .button-primary:hover {
   background: var(--blue-hover);
   border-color: var(--blue-hover);
-  box-shadow: 0 10px 28px rgba(54, 123, 255, 0.3);
+  box-shadow: 0 10px 26px rgba(35, 86, 212, 0.3);
 }
 
 .button-gold {
@@ -186,7 +188,7 @@ button {
 .button-gold:hover {
   background: var(--gold);
   border-color: var(--gold);
-  color: #0b1117;
+  color: #ffffff;
 }
 
 .button-outline {
@@ -197,13 +199,13 @@ button {
 
 .button-outline:hover {
   border-color: var(--cyan);
-  background: rgba(57, 213, 208, 0.18);
+  background: rgba(13, 122, 132, 0.16);
 }
 
 .button-ghost {
   border-color: var(--line);
   color: var(--text-secondary);
-  background: var(--panel-card);
+  background: var(--surface);
 }
 
 .button-ghost:hover {
@@ -217,15 +219,28 @@ button {
   gap: 6px;
   padding: 6px 10px;
   border: 1px solid var(--line);
-  background: var(--steel);
+  background: var(--surface-solid);
   color: var(--text-secondary);
   font: 400 0.72rem/1.2 var(--font-mono);
   letter-spacing: 0.02em;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s var(--ease-tech);
 }
 
-.tech-tag.is-gold {
+.tech-tag:hover {
   border-color: var(--line-gold);
-  background: var(--gold-dim);
+  color: var(--text-primary);
+}
+
+.tech-tag.is-primary {
+  border-color: var(--line-blue);
+  background: rgba(35, 86, 212, 0.08);
+  color: var(--blue);
+  font-weight: 500;
+}
+
+.tech-tag.is-learning {
+  border-style: dashed;
+  border-color: var(--line-gold);
   color: var(--gold);
 }
 
@@ -235,11 +250,11 @@ button {
   }
 
   .section {
-    padding: 76px 0;
+    padding: 72px 0;
   }
 
   .section-title h2 {
-    font-size: clamp(2.1rem, 8.4vw, 3.3rem);
+    font-size: clamp(2rem, 8.2vw, 3.2rem);
   }
 }
 

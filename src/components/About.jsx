@@ -1,6 +1,7 @@
+import { motion } from "motion/react";
 import {
+  BookOpen,
   BriefcaseBusiness,
-  Compass,
   FileCode2,
   GraduationCap,
   MapPin,
@@ -8,12 +9,17 @@ import {
   Workflow,
 } from "lucide-react";
 import { profileSpecs } from "../data";
+import {
+  cardRevealVariants,
+  sectionViewport,
+  staggerContainerVariants,
+} from "../motion/variants";
 import { SectionTitle } from "./SectionTitle";
 
 const iconMap = {
   GraduationCap,
+  BookOpen,
   Server,
-  Compass,
   Workflow,
   BriefcaseBusiness,
   FileCode2,
@@ -36,25 +42,35 @@ export function About() {
             }
           />
           <p className="section-lede">
-            PROFILE / 001
-            <br />I build software by understanding the problem, shaping a clear
-            technical approach, and implementing systems that are maintainable
-            and dependable.
+            PROFILE / VIKAS VITTHALRAO GABALE
+            <br />
+            An early-career software developer focused on practical backend
+            engineering, structured APIs, database integration, and full-stack
+            web applications.
           </p>
         </div>
 
-        <div className="spec-sheet cad-frame">
+        <motion.div
+          className="spec-sheet cad-frame"
+          variants={staggerContainerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={sectionViewport}
+        >
           <div className="spec-intro">
-            <span className="spec-label">PROFILE / VIKAS GABALE</span>
+            <span className="spec-label">PROFILE / VIKAS VITTHALRAO GABALE</span>
             <img
               src="/profile.webp"
-              alt="Professional portrait of Vikas Gabale"
+              alt="Portrait of Vikas Vitthalrao Gabale, Software Developer"
               width={1254}
               height={1254}
               loading="lazy"
               decoding="async"
             />
-            <p>Software Engineer &amp; Freelance Developer</p>
+            <p>Vikas Gabale</p>
+            <small className="spec-role">
+              Software Developer · Backend &amp; Full-Stack
+            </small>
             <span className="spec-location">
               <MapPin size={13} /> HYDERABAD, INDIA
             </span>
@@ -64,7 +80,11 @@ export function About() {
             {profileSpecs.map(({ iconName, label, title, detail }, i) => {
               const Icon = iconMap[iconName] || Server;
               return (
-                <article className="spec-cell" key={label}>
+                <motion.article
+                  className="spec-cell"
+                  key={label}
+                  variants={cardRevealVariants}
+                >
                   <div className="spec-cell-head">
                     <Icon size={19} />
                     <span className="spec-number">0{i + 1}</span>
@@ -72,17 +92,18 @@ export function About() {
                   <span className="spec-label">{label}</span>
                   <h3>{title}</h3>
                   <p>{detail}</p>
-                </article>
+                </motion.article>
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
         <div className="about-bottomline">
-          <span>TECHNICAL INTERESTS</span>
+          <span>ENGINEERING INTERESTS</span>
           <p>
-            Distributed systems · API design · Data consistency · Event-driven
-            architecture · Cloud deployment · Developer tooling
+            REST API design · Concurrency control &amp; data consistency ·
+            Microservices · Event-driven architecture · Full-stack web
+            integration · Clean developer tooling
           </p>
         </div>
       </div>

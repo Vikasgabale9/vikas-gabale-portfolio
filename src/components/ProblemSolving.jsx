@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { motion } from "motion/react";
 import {
   Award,
   Code2,
@@ -9,6 +10,7 @@ import {
   StepForward,
 } from "lucide-react";
 import { algoVisuals, dsaProfile } from "../data";
+import { EASE_TECH, sectionViewport } from "../motion/variants";
 import { SectionTitle } from "./SectionTitle";
 
 export function ProblemSolving() {
@@ -18,8 +20,7 @@ export function ProblemSolving() {
   const [reducedMotion, setReducedMotion] = useState(false);
 
   const activeAlgo = algoVisuals[algoIndex] || algoVisuals[0];
-  const currentStep =
-    activeAlgo.steps[stepIndex] || activeAlgo.steps[0];
+  const currentStep = activeAlgo.steps[stepIndex] || activeAlgo.steps[0];
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -37,7 +38,7 @@ export function ProblemSolving() {
     if (!playing || reducedMotion) return undefined;
     const timer = window.setInterval(() => {
       setStepIndex((prev) => (prev + 1) % activeAlgo.steps.length);
-    }, 1850);
+    }, 1900);
     return () => window.clearInterval(timer);
   }, [playing, reducedMotion, activeAlgo]);
 
@@ -69,12 +70,18 @@ export function ProblemSolving() {
           />
           <p className="section-lede">
             Verified algorithmic practice anchored in Java, supporting clean
-            data structure selection, concurrency reasoning, and backend
-            system performance.
+            data structure selection, concurrency reasoning, and dependable
+            backend performance.
           </p>
         </div>
 
-        <div className="dsa-grid">
+        <motion.div
+          className="dsa-grid"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={sectionViewport}
+          transition={{ duration: 0.5, ease: EASE_TECH }}
+        >
           {/* Verified LeetCode Telemetry Panel */}
           <div className="dsa-telemetry-card cad-frame">
             <div className="dsa-card-header">
@@ -133,11 +140,22 @@ export function ProblemSolving() {
             </div>
 
             <div className="dsa-topics-wrap">
+              <span className="detail-label">CORE DSA TOPIC COVERAGE</span>
+              <div className="dsa-core-topics">
+                {dsaProfile.coreTopicAreas.map((area) => (
+                  <span className="core-topic-chip" key={area}>
+                    {area}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="dsa-topics-wrap">
               <span className="detail-label">
-                DATA STRUCTURES &amp; ALGORITHMS PRACTICED (VERIFIED COUNTS)
+                VERIFIED LEETCODE TAG COUNTS
               </span>
               <div className="dsa-topics-grid">
-                {dsaProfile.topics.map((topic) => (
+                {dsaProfile.verifiedTopicCounts.map((topic) => (
                   <span className="topic-pill" key={topic.name}>
                     {topic.name} <b>{topic.count}</b>
                   </span>
@@ -171,14 +189,20 @@ export function ProblemSolving() {
               <span className="detail-label">
                 BLUEPRINT TRACE // ALGORITHM VISUALIZER
               </span>
-              <div className="algo-tabs" role="tablist" aria-label="Algorithm blueprints">
+              <div
+                className="algo-tabs"
+                role="tablist"
+                aria-label="Algorithm blueprints"
+              >
                 {algoVisuals.map((algo, idx) => (
                   <button
                     key={algo.id}
                     type="button"
                     role="tab"
                     aria-selected={algoIndex === idx}
-                    className={`algo-tab ${algoIndex === idx ? "is-active" : ""}`}
+                    className={`algo-tab ${
+                      algoIndex === idx ? "is-active" : ""
+                    }`}
                     onClick={() => switchAlgo(idx)}
                   >
                     {algo.label}
@@ -212,7 +236,9 @@ export function ProblemSolving() {
                       y1={from.y}
                       x2={to.x}
                       y2={to.y}
-                      className={`algo-edge ${isActive ? "is-active" : isVisited ? "is-visited" : ""}`}
+                      className={`algo-edge ${
+                        isActive ? "is-active" : isVisited ? "is-visited" : ""
+                      }`}
                     />
                   );
                 })}
@@ -227,7 +253,9 @@ export function ProblemSolving() {
                   return (
                     <g
                       key={node.id}
-                      className={`algo-node ${isActive ? "is-active" : isVisited ? "is-visited" : ""}`}
+                      className={`algo-node ${
+                        isActive ? "is-active" : isVisited ? "is-visited" : ""
+                      }`}
                       style={stepMatch >= 0 ? { cursor: "pointer" } : undefined}
                       onClick={() => {
                         if (stepMatch >= 0) {
@@ -287,7 +315,7 @@ export function ProblemSolving() {
               <span className="algo-complexity">{activeAlgo.complexity}</span>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         <p className="skill-note">
           Statistics shown are directly verified from leetcode.com/u/vikasgabale

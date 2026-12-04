@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion } from "motion/react";
 import {
   AlertCircle,
   ArrowUpRight,
@@ -9,22 +10,33 @@ import {
   Database,
   GitBranch,
   Layers3,
+  LayoutGrid,
+  Lock,
   Mail,
+  Network,
   Send,
   ShieldCheck,
   Workflow,
   Wrench,
 } from "lucide-react";
 import { deliveryPhases, links, services } from "../data";
+import {
+  cardRevealVariants,
+  sectionViewport,
+  staggerContainerVariants,
+} from "../motion/variants";
 import { SectionTitle } from "./SectionTitle";
 
 const iconMap = {
   Code2,
   Layers3,
+  LayoutGrid,
   GitBranch,
   Database,
-  Wrench,
+  Network,
+  Lock,
   ShieldCheck,
+  Wrench,
 };
 
 export function Freelance() {
@@ -41,6 +53,12 @@ export function Freelance() {
 
   const update = (key, value) =>
     setForm((current) => ({ ...current, [key]: value }));
+
+  const selectService = (serviceTitle) => {
+    update("type", serviceTitle);
+    const el = document.getElementById("project-inquiry");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
 
   const buildBrief = () => {
     const subject = `Project inquiry: ${form.type}`;
@@ -82,7 +100,7 @@ export function Freelance() {
     const { subject, body } = buildBrief();
     setFeedback({
       type: "success",
-      text: "An email draft is being opened. If your browser has no email handler configured, use Copy Brief or Copy Email instead.",
+      text: "An email draft is being opened in your default mail client. If none is configured, use Copy Brief or Copy Email.",
     });
     window.location.href = `mailto:${links.email}?subject=${encodeURIComponent(
       subject
@@ -118,40 +136,40 @@ export function Freelance() {
           <div>
             <SectionTitle
               index="05"
-              eyebrow="DIGITAL ENGINEERING STUDIO"
+              eyebrow="FREELANCE & COLLABORATION"
               title={
                 <>
                   Have a project in mind?
                   <br />
-                  <em>Let&apos;s engineer it.</em>
+                  <em>Let&apos;s build it cleanly.</em>
                 </>
               }
             />
             <p className="freelance-lede">
-              Let&apos;s turn your requirements into reliable software.
+              Independent software development focused on practical delivery.
             </p>
             <p className="body-copy">
-              I take on freelance development projects for individuals, startups
-              and businesses looking for practical, maintainable software
-              solutions — from backend APIs to full-stack applications.
+              I collaborate directly with individuals, founders, and small teams
+              to build backend APIs, React interfaces, full-stack applications,
+              and targeted bug fixes—without agency overhead.
             </p>
           </div>
 
           <div className="freelance-cta-card cad-frame">
-            <span className="detail-label">PROJECT INTAKE / OPEN</span>
+            <span className="detail-label">PROJECT INTAKE / AVAILABLE</span>
             <div className="studio-mark">
               <Workflow size={34} />
               <span>
                 DISCOVER
                 <br />
-                DESIGN
+                ARCHITECT
                 <br />
                 DELIVER
               </span>
             </div>
             <p>
-              Share your idea, an existing issue or the technical support you
-              need.
+              Share your requirements, API integration needs, or existing
+              application issue.
             </p>
             <a className="button button-primary" href="#project-inquiry">
               Start a project inquiry <ArrowUpRight size={16} />
@@ -160,29 +178,49 @@ export function Freelance() {
         </div>
 
         <div className="services-heading">
-          <span className="section-index">CAPABILITIES / 06 SERVICE AREAS</span>
+          <span className="section-index">
+            SERVICES / {String(services.length).padStart(2, "0")} PRACTICAL AREAS
+          </span>
           <span className="service-rule" />
         </div>
 
-        <div className="services-grid">
+        <motion.div
+          className="services-grid"
+          variants={staggerContainerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={sectionViewport}
+        >
           {services.map((service, i) => {
             const Icon = iconMap[service.iconName] || Code2;
             return (
-              <article className="service-card" key={service.title}>
+              <motion.article
+                className="service-card"
+                key={service.title}
+                variants={cardRevealVariants}
+              >
                 <div className="service-card-top">
-                  <span>0{i + 1} / SERVICE</span>
+                  <span>
+                    {String(i + 1).padStart(2, "0")} / SERVICE
+                  </span>
                   <Icon size={21} />
                 </div>
                 <h3>{service.title}</h3>
-                <ul>
-                  {service.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </article>
+                <p className="service-desc">{service.description}</p>
+                <div className="service-card-foot">
+                  <span className="service-tech">{service.tech}</span>
+                  <button
+                    type="button"
+                    className="service-cta"
+                    onClick={() => selectService(service.title)}
+                  >
+                    Inquire <ArrowUpRight size={13} />
+                  </button>
+                </div>
+              </motion.article>
             );
           })}
-        </div>
+        </motion.div>
 
         <div className="process-wrap">
           <span className="section-index">DELIVERY PROCESS / 04 PHASES</span>
@@ -199,16 +237,16 @@ export function Freelance() {
 
         <div className="inquiry-layout" id="project-inquiry">
           <div className="inquiry-intro">
-            <span className="section-index">PROJECT INQUIRY / FORM 001</span>
+            <span className="section-index">PROJECT INQUIRY / MAILTO DRAFT</span>
             <h3>
               Tell me what
               <br />
               we should <em>build.</em>
             </h3>
             <p>
-              Complete the brief. Your email application will open with a
-              prefilled message addressed to me, or copy the formatted brief
-              directly for webmail.
+              Complete the brief below to open a prefilled draft in your email
+              app, or copy the formatted brief for webmail. Nothing is stored or
+              sent via a backend server.
             </p>
             <div className="inquiry-email-row">
               <p className="inquiry-email">
@@ -300,7 +338,7 @@ export function Freelance() {
 
             <div className="form-actions">
               <button className="button button-primary" type="submit">
-                <Send size={15} /> PREPARE EMAIL INQUIRY{" "}
+                <Send size={15} /> PREPARE EMAIL DRAFT{" "}
                 <ArrowUpRight size={15} />
               </button>
               <button
@@ -334,8 +372,8 @@ export function Freelance() {
             )}
 
             <p className="form-disclaimer">
-              No backend service is connected. Form details are not stored or
-              submitted by this website.
+              Honest client-side workflow: submitting opens your local mailto:
+              handler and does not transmit data to a backend server.
             </p>
           </form>
         </div>

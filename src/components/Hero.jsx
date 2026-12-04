@@ -1,60 +1,78 @@
+import { motion } from "motion/react";
 import { ArrowDownRight, ArrowUpRight, Download, Github, MapPin } from "lucide-react";
 import { links } from "../data";
+import { heroContainerVariants, heroItemVariants } from "../motion/variants";
 import { BlueprintVisual } from "./BlueprintVisual";
 
 export function Hero() {
   return (
     <section className="hero" id="top">
       <div className="container hero-grid">
-        <div className="hero-copy">
-          <div className="availability">
-            <span className="availability-dot" /> OPEN TO SOFTWARE ROLES &amp; PROJECTS
-          </div>
-          <p className="hero-kicker">
-            SOFTWARE ENGINEER · BACKEND SYSTEMS · DIGITAL PRODUCTS
-          </p>
-          <h1>
+        <motion.div
+          className="hero-copy"
+          variants={heroContainerVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          <motion.div className="availability" variants={heroItemVariants}>
+            <span className="availability-dot" /> OPEN TO SOFTWARE ROLES &amp;
+            FREELANCE PROJECTS
+          </motion.div>
+
+          <motion.p className="hero-kicker" variants={heroItemVariants}>
+            VIKAS GABALE · SOFTWARE DEVELOPER · BACKEND &amp; FULL-STACK SYSTEMS
+          </motion.p>
+
+          <motion.h1 variants={heroItemVariants}>
             Engineering
             <br />
-            <em>scalable systems.</em>
+            <em>Reliable Systems.</em>
             <br />
-            Building digital
+            Building Meaningful
             <br />
-            products<span className="period">.</span>
-          </h1>
-          <p className="hero-intro">
-            I design and develop reliable backend systems, modern web
-            applications, and practical software solutions — with a focus on
-            Java, Spring Boot, APIs and full-stack engineering.
-          </p>
+            Software<span className="period">.</span>
+          </motion.h1>
 
-          <div className="hero-actions">
+          <motion.p className="hero-intro" variants={heroItemVariants}>
+            I design and build practical backend services, REST APIs,
+            microservices, and full-stack web applications using Java, Spring
+            Boot, React.js, relational and document databases, and event-driven
+            patterns.
+          </motion.p>
+
+          <motion.div className="hero-actions" variants={heroItemVariants}>
             <a className="button button-primary" href="#projects">
-              Explore my work <ArrowUpRight size={17} />
+              Explore projects <ArrowUpRight size={17} />
             </a>
             <a className="button button-outline" href="#freelance">
-              Let&apos;s work together <ArrowUpRight size={16} />
+              Discuss a project <ArrowUpRight size={16} />
             </a>
-          </div>
+          </motion.div>
 
-          <div className="hero-quick-links">
+          <motion.div className="hero-quick-links" variants={heroItemVariants}>
             <a href={links.resume} download>
               <Download size={14} /> DOWNLOAD RESUME
             </a>
             <a href={links.github} target="_blank" rel="noreferrer">
               <Github size={14} /> GITHUB PROFILE
             </a>
-          </div>
+          </motion.div>
 
-          <div className="hero-meta">
+          <motion.div className="hero-meta" variants={heroItemVariants}>
             <span>
               <MapPin size={14} /> HYDERABAD, INDIA
             </span>
-            <span>AVAILABLE FOR FULL-TIME &amp; FREELANCE</span>
-          </div>
-        </div>
+            <span>JAVA · SPRING BOOT · REACT · SQL / NOSQL</span>
+          </motion.div>
+        </motion.div>
 
-        <BlueprintVisual />
+        <div className="hero-visual-col">
+          <BlueprintVisual />
+          <p className="blueprint-disclaimer">
+            Illustrative layered software architecture study · Click any plane
+            to inspect architectural boundaries
+          </p>
+        </div>
       </div>
 
       <div className="container hero-foot">

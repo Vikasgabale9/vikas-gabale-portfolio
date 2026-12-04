@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { links, navItems } from "../data";
+import { EASE_TECH } from "../motion/variants";
 
 export function Header({ theme, onToggleTheme }) {
   const [open, setOpen] = useState(false);
@@ -16,6 +18,10 @@ export function Header({ theme, onToggleTheme }) {
 
     const observer = new IntersectionObserver(
       (entries) => {
+        if (window.scrollY < 160) {
+          setActiveSection("");
+          return;
+        }
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
@@ -23,11 +29,19 @@ export function Header({ theme, onToggleTheme }) {
           setActiveSection(visible[0].target.id);
         }
       },
-      { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
+      { rootMargin: "-28% 0px -56% 0px", threshold: [0.1, 0.35, 0.6] }
     );
 
+    const onScrollTop = () => {
+      if (window.scrollY < 160) setActiveSection("");
+    };
+
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    window.addEventListener("scroll", onScrollTop, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScrollTop);
+    };
   }, []);
 
   useEffect(() => {
@@ -56,14 +70,73 @@ export function Header({ theme, onToggleTheme }) {
       <div className="container nav-wrap">
         <a className="wordmark" href="#top" aria-label="Vikas Gabale home">
           VIKAS<span>GABALE</span>
-          <b> / ENGINEERING</b>
+          <b> / SOFTWARE DEVELOPER</b>
         </a>
 
         <div className="nav-controls">
-          <nav
-            id="primary-navigation"
-            className={open ? "nav-links is-open" : "nav-links"}
-            aria-label="Main navigation"
+          <nav className="nav-links desktop-nav" aria-label="Main navigation">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className={isActive ? "is-active" : undefined}
+                >
+                  {item.label}
+                  {isActive && (
+                    <motion.span
+                      className="nav-active-bar"
+                      layoutId="nav-active-pill"
+                      transition={{ duration: 0.28, ease: EASE_TECH }}
+                    />
+                  )}
+                </a>
+              );
+            })}
+            <a href={links.resume} download className="nav-resume">
+              Resume <ArrowUpRight size={14} />
+            </a>
+          </nav>
+
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={onToggleTheme}
+            aria-label={`Switch to ${
+              theme === "light" ? "dark blueprint" : "cool light"
+            } theme`}
+            title={`Switch to ${
+              theme === "light" ? "Dark Blueprint" : "Cool Light"
+            } theme`}
+          >
+            {theme === "light" ? <Moon size={14} /> : <Sun size={14} />}
+            <span>{theme === "light" ? "DARK" : "LIGHT"}</span>
+          </button>
+
+          <button
+            type="button"
+            className="menu-toggle"
+            onClick={() => setOpen((prev) => !prev)}
+            aria-label="Toggle navigation"
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            id="mobile-navigation"
+            className="mobile-nav-drawer"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.22, ease: EASE_TECH }}
           >
             {navItems.map((item) => (
               <a
@@ -72,6 +145,7 @@ export function Header({ theme, onToggleTheme }) {
                 className={activeSection === item.id ? "is-active" : undefined}
                 onClick={() => setOpen(false)}
               >
+                <span>{item.index}</span>
                 {item.label}
               </a>
             ))}
@@ -81,33 +155,11 @@ export function Header({ theme, onToggleTheme }) {
               className="nav-resume"
               onClick={() => setOpen(false)}
             >
-              Resume <ArrowUpRight size={14} />
+              Download Resume <ArrowUpRight size={14} />
             </a>
-          </nav>
-
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={onToggleTheme}
-            aria-label={`Switch to ${theme === "dark" ? "luxury light" : "dark blueprint"} theme`}
-            title={`Switch to ${theme === "dark" ? "Luxury Light" : "Dark Blueprint"} theme`}
-          >
-            {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
-            <span>{theme === "dark" ? "LIGHT" : "DARK"}</span>
-          </button>
-
-          <button
-            type="button"
-            className="menu-toggle"
-            onClick={() => setOpen((prev) => !prev)}
-            aria-label="Toggle navigation"
-            aria-expanded={open}
-            aria-controls="primary-navigation"
-          >
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
-      </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

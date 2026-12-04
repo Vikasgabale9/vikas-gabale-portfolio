@@ -1,7 +1,7 @@
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowDownRight,
-  CloudCog,
   Code2,
   Database,
   Layers3,
@@ -11,6 +11,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { coreSkillOverview, skills } from "../data";
+import { EASE_TECH, sectionViewport } from "../motion/variants";
 import { SectionTitle } from "./SectionTitle";
 
 const iconMap = {
@@ -19,7 +20,6 @@ const iconMap = {
   Layers3,
   Database,
   Network,
-  CloudCog,
   Wrench,
 };
 
@@ -43,23 +43,34 @@ export function Skills() {
         <div className="skills-heading">
           <SectionTitle
             index="02"
-            eyebrow="ENGINEERING SKILLS"
+            eyebrow="TECHNICAL SKILLS"
             title={
               <>
-                Verified capabilities across
+                Capabilities verified across
                 <br />
-                <em>code &amp; infrastructure.</em>
+                <em>source &amp; configuration.</em>
               </>
             }
           />
           <p className="section-lede">
-            Technologies extracted from actual Maven POMs, frontend manifests,
-            Dockerfiles, and CI/CD configurations across GitHub repositories.
+            Organized from inspected project codebases and dependencies, clearly
+            separating primary implemented tools from technologies under active
+            exploration.
           </p>
         </div>
 
-        <div className="ecosystem-layout cad-frame">
-          <div className="ecosystem-mobile-tabs" role="tablist" aria-label="Skill categories">
+        <motion.div
+          className="ecosystem-layout cad-frame"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={sectionViewport}
+          transition={{ duration: 0.5, ease: EASE_TECH }}
+        >
+          <div
+            className="ecosystem-mobile-tabs"
+            role="tablist"
+            aria-label="Skill categories"
+          >
             <button
               type="button"
               role="tab"
@@ -106,8 +117,8 @@ export function Skills() {
                     x2={group.x}
                     y2={group.y}
                     stroke={isSelected ? "var(--gold)" : "var(--blue)"}
-                    strokeWidth={isSelected ? "1.6" : "0.9"}
-                    strokeOpacity={isSelected ? "0.9" : "0.38"}
+                    strokeWidth={isSelected ? "1.8" : "0.9"}
+                    strokeOpacity={isSelected ? "0.95" : "0.35"}
                     vectorEffect="non-scaling-stroke"
                   />
                 );
@@ -145,50 +156,89 @@ export function Skills() {
               );
             })}
 
-            <span className="map-coordinate coord-a">VERIFIED / 07 CLUSTERS</span>
-            <span className="map-coordinate coord-b">GITHUB SOURCE AUDIT</span>
+            <span className="map-coordinate coord-a">
+              VERIFIED / 06 CLUSTERS
+            </span>
+            <span className="map-coordinate coord-b">SOURCE AUDIT</span>
           </div>
 
           <div className="ecosystem-detail" aria-live="polite">
-            <div className="detail-top">
-              <span className="section-index">{selectedData.indexLabel}</span>
-              <span className="status-live">
-                <i /> SOURCE-VERIFIED
-              </span>
-            </div>
-
-            <h3>{selectedData.title}</h3>
-            <p>{selectedData.description}</p>
-
-            <div className="skill-tags">
-              {selectedData.items.map((item) => (
-                <span className="tech-tag" key={item}>
-                  {item}
-                </span>
-              ))}
-            </div>
-
-            <div className="repo-evidence">
-              <span className="detail-label">VERIFIED IN REPOSITORIES</span>
-              <div className="repo-evidence-list">
-                {selectedData.repos.map((repo) => (
-                  <span className="repo-pill" key={repo}>
-                    {repo}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={selectedData.indexLabel}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: EASE_TECH }}
+                className="ecosystem-detail-inner"
+              >
+                <div className="detail-top">
+                  <span className="section-index">{selectedData.indexLabel}</span>
+                  <span className="status-live">
+                    <i /> SOURCE-VERIFIED
                   </span>
-                ))}
-              </div>
-            </div>
+                </div>
 
-            <div className="detail-bottom">
-              <span>SELECT ANOTHER CLUSTER TO INSPECT</span>
-              <ArrowDownRight size={17} />
-            </div>
+                <h3>{selectedData.title}</h3>
+                <p>{selectedData.description}</p>
+
+                <div className="skill-tags">
+                  {selectedData.items.map((item) => (
+                    <span
+                      className={`tech-tag ${
+                        item.status === "primary"
+                          ? "is-primary"
+                          : item.status === "learning"
+                          ? "is-learning"
+                          : ""
+                      }`}
+                      key={item.name}
+                    >
+                      {item.name}
+                      {item.status === "learning" && (
+                        <em className="learning-marker">EXPLORING</em>
+                      )}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="skill-legend">
+                  <span>
+                    <i className="legend-dot primary" /> Primary implemented
+                  </span>
+                  <span>
+                    <i className="legend-dot standard" /> Project-used
+                  </span>
+                  <span>
+                    <i className="legend-dot learning" /> Currently learning /
+                    exploring
+                  </span>
+                </div>
+
+                <div className="repo-evidence">
+                  <span className="detail-label">VERIFIED IN REPOSITORIES</span>
+                  <div className="repo-evidence-list">
+                    {selectedData.repos.map((repo) => (
+                      <span className="repo-pill" key={repo}>
+                        {repo}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="detail-bottom">
+                  <span>SELECT ANOTHER NODE TO EXPLORE</span>
+                  <ArrowDownRight size={17} />
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
-        </div>
+        </motion.div>
 
         <p className="skill-note">
-          Every listed technology is verified in repository build files,
-          configurations, or application source code under github.com/Vikasgabale9.
+          No proficiency percentages are claimed. Highlighted items reflect
+          technologies implemented in public repositories; dashed items mark
+          technologies under active learning or secondary study.
         </p>
       </div>
     </section>
