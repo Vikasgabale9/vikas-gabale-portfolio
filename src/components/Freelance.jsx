@@ -44,10 +44,13 @@ export function Freelance() {
     name: "",
     email: "",
     type: services[0].title,
+    subject: "",
     description: "",
     budget: "",
     timeline: "",
+    website: "", // honeypot trap
   });
+  const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState({ type: "", text: "" });
   const [copiedTarget, setCopiedTarget] = useState("");
 
@@ -55,13 +58,18 @@ export function Freelance() {
     setForm((current) => ({ ...current, [key]: value }));
 
   const selectService = (serviceTitle) => {
-    update("type", serviceTitle);
+    setForm((current) => ({
+      ...current,
+      type: serviceTitle,
+      subject: current.subject || `Project inquiry: ${serviceTitle}`,
+    }));
     const el = document.getElementById("project-inquiry");
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
   const buildBrief = () => {
-    const subject = `Project inquiry: ${form.type}`;
+    const subject =
+      form.subject.trim() || `Project inquiry: ${form.type}`;
     const body = [
       `Name: ${form.name.trim() || "Not provided"}`,
       `Email: ${form.email.trim() || "Not provided"}`,
@@ -90,17 +98,77 @@ export function Freelance() {
       });
       return false;
     }
+    if (form.description.trim().length < 10) {
+      setFeedback({
+        type: "error",
+        text: "Please provide at least 10 characters in your project description.",
+      });
+      return false;
+    }
     return true;
   };
 
-  const submit = (event) => {
+  const submit = async (event) => {
     event.preventDefault();
-    if (!validateRequired()) return;
+    if (!validateRequired() || submitting) return;
 
+    const { subject } = buildBrief();
+    setSubmitting(true);
+    setFeedback({ type: "", text: "" });
+
+    try {
+      const response = await fetch("/api/contact/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          subject,
+          message: form.description.trim(),
+          projectType: form.type,
+          budget: form.budget.trim(),
+          timeline: form.timeline.trim(),
+          website: form.website,
+        }),
+      });
+
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(
+          result?.error || "Unable to submit inquiry right now."
+        );
+      }
+
+      setFeedback({
+        type: "success",
+        text: "Inquiry submitted and stored securely. Thank you — I will review it and reply via email.",
+      });
+      setForm({
+        name: "",
+        email: "",
+        type: services[0].title,
+        subject: "",
+        description: "",
+        budget: "",
+        timeline: "",
+        website: "",
+      });
+    } catch (err) {
+      setFeedback({
+        type: "error",
+        text: `${err.message} You can also use Open Email Draft or Copy Brief below.`,
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const openMailtoDraft = () => {
+    if (!validateRequired()) return;
     const { subject, body } = buildBrief();
     setFeedback({
       type: "success",
-      text: "An email draft is being opened in your default mail client. If none is configured, use Copy Brief or Copy Email.",
+      text: "Opening an email draft in your default mail client.",
     });
     window.location.href = `mailto:${links.email}?subject=${encodeURIComponent(
       subject
@@ -200,9 +268,7 @@ export function Freelance() {
                 variants={cardRevealVariants}
               >
                 <div className="service-card-top">
-                  <span>
-                    {String(i + 1).padStart(2, "0")} / SERVICE
-                  </span>
+                  <span>{String(i + 1).padStart(2, "0")} / SERVICE</span>
                   <Icon size={21} />
                 </div>
                 <h3>{service.title}</h3>
@@ -237,16 +303,15 @@ export function Freelance() {
 
         <div className="inquiry-layout" id="project-inquiry">
           <div className="inquiry-intro">
-            <span className="section-index">PROJECT INQUIRY / MAILTO DRAFT</span>
+            <span className="section-index">PROJECT INQUIRY / FORM 001</span>
             <h3>
               Tell me what
               <br />
               we should <em>build.</em>
             </h3>
             <p>
-              Complete the brief below to open a prefilled draft in your email
-              app, or copy the formatted brief for webmail. Nothing is stored or
-              sent via a backend server.
+              Submit your inquiry directly here, or use the email draft and
+              clipboard options for your mail app.
             </p>
             <div className="inquiry-email-row">
               <p className="inquiry-email">
@@ -269,6 +334,18 @@ export function Freelance() {
           </div>
 
           <form className="inquiry-form" onSubmit={submit} noValidate>
+            {/* Hidden anti-spam honeypot field */}
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="honeypot-field"
+              value={form.website}
+              onChange={(e) => update("website", e.target.value)}
+            />
+
             <div className="form-row">
               <label>
                 CLIENT NAME
@@ -293,18 +370,28 @@ export function Freelance() {
               </label>
             </div>
 
-            <label>
-              PROJECT TYPE
-              <select
-                value={form.type}
-                onChange={(e) => update("type", e.target.value)}
-              >
-                {services.map((service) => (
-                  <option key={service.title}>{service.title}</option>
-                ))}
-                <option>Other</option>
-              </select>
-            </label>
+            <div className="form-row">
+              <label>
+                PROJECT TYPE
+                <select
+                  value={form.type}
+                  onChange={(e) => update("type", e.target.value)}
+                >
+                  {services.map((service) => (
+                    <option key={service.title}>{service.title}</option>
+                  ))}
+                  <option>Other</option>
+                </select>
+              </label>
+              <label>
+                SUBJECT <span>(OPTIONAL)</span>
+                <input
+                  value={form.subject}
+                  onChange={(e) => update("subject", e.target.value)}
+                  placeholder="e.g. REST API integration"
+                />
+              </label>
+            </div>
 
             <label>
               PROJECT DESCRIPTION
@@ -337,9 +424,21 @@ export function Freelance() {
             </div>
 
             <div className="form-actions">
-              <button className="button button-primary" type="submit">
-                <Send size={15} /> PREPARE EMAIL DRAFT{" "}
+              <button
+                className="button button-primary"
+                type="submit"
+                disabled={submitting}
+              >
+                <Send size={15} />{" "}
+                {submitting ? "SUBMITTING..." : "SUBMIT INQUIRY"}{" "}
                 <ArrowUpRight size={15} />
+              </button>
+              <button
+                type="button"
+                className="button button-outline"
+                onClick={openMailtoDraft}
+              >
+                <Mail size={15} /> OPEN EMAIL DRAFT
               </button>
               <button
                 type="button"
@@ -372,8 +471,8 @@ export function Freelance() {
             )}
 
             <p className="form-disclaimer">
-              Honest client-side workflow: submitting opens your local mailto:
-              handler and does not transmit data to a backend server.
+              Voluntarily submitted inquiries are stored securely for project
+              follow-up only.
             </p>
           </form>
         </div>
